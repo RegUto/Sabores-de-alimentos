@@ -50,6 +50,62 @@ Endereço: http://localhost:3000/admin (no site publicado: `seu-endereco/admin`)
 - **Proteção:** todas as páginas e ações do admin conferem o login **no servidor**. Depois de
   5 senhas erradas, o login fica bloqueado por 15 minutos.
 
+## Importar dados de uma planilha (CSV)
+
+No admin, abra **Importar CSV**. Lá há três modelos para baixar. Abra no Excel, preencha,
+e salve como **CSV** (tanto "CSV (separado por vírgulas)" quanto "CSV UTF-8" funcionam;
+o separador pode ser `;` ou `,`).
+
+**Importe nesta ordem:** 1) fontes, 2) ingredientes, 3) combinações. As combinações
+apontam para fontes e ingredientes pelo nome, então eles precisam existir antes.
+
+1. Escolha o tipo e o arquivo e clique em **Ver prévia**. Nada é gravado ainda.
+2. A prévia mostra cada linha como **Nova**, **Atualiza** (o nome já existe e o cadastro
+   será atualizado) ou **Erro** (com o motivo).
+3. Clique em **Importar as linhas válidas**. As linhas com erro são ignoradas; corrija-as
+   na planilha e importe de novo (as que já entraram só serão atualizadas, sem duplicar).
+
+### Colunas de cada planilha
+
+Os nomes das colunas podem ter acento e maiúscula (`Licença` = `licenca`).
+Onde há uma lista de valores, pode escrever o código ou o nome que aparece na tela
+(`QUIMICA` ou `Química`, `PRATICA_PROPRIA` ou `Prática própria`).
+
+**fontes.csv**
+
+| Coluna        | Obrigatória? | O que vai                                                                    |
+| ------------- | ------------ | ---------------------------------------------------------------------------- |
+| nome          | sim          | Nome da fonte                                                                |
+| tipo          | sim          | Artigo científico, Banco de dados, Livro, Prática própria ou Outro           |
+| licenca       | **sim**      | Ex.: CC BY 4.0, domínio público, Própria. **Linha sem licença é rejeitada.** |
+| uso_comercial | não          | Sim, Não ou Incerto (vazio = Incerto)                                        |
+| url           | não          | Endereço, começando com http:// ou https://                                  |
+| acessado_em   | não          | Data no formato 01/12/2026 ou 2026-12-01                                     |
+| observacoes   | não          | Qualquer anotação                                                            |
+
+**ingredientes.csv**
+
+| Coluna      | Obrigatória? | O que vai                                                                                                                                      |
+| ----------- | ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| nome        | sim          | Nome em português                                                                                                                              |
+| categoria   | sim          | Fruta, Vegetal, Raiz e tubérculo, Erva, Especiaria, Laticínio, Proteína, Cereal e grão, Oleaginosa, Doce e açúcar, Bebida, Condimento ou Outro |
+| sinonimos   | não          | Separados por vírgula; região opcional depois de uma barra. Ex.: `aipim \| Sul, macaxeira \| Nordeste`                                         |
+| nome_ingles | não          |                                                                                                                                                |
+| descricao   | não          |                                                                                                                                                |
+| origem      | não          | Ex.: brasileiro/amazônico                                                                                                                      |
+
+**combinacoes.csv**
+
+| Coluna        | Obrigatória? | O que vai                                                                    |
+| ------------- | ------------ | ---------------------------------------------------------------------------- |
+| ingrediente_a | sim          | Nome (ou sinônimo) de um ingrediente já cadastrado                           |
+| ingrediente_b | sim          | Idem. A ordem não importa                                                    |
+| tipo          | sim          | Química, Contraste ou Tradição                                               |
+| intensidade   | sim          | 1, 2 ou 3                                                                    |
+| explicacao    | sim          | Por que combina                                                              |
+| fonte         | **sim**      | Nome de uma fonte **já cadastrada**. **Linha sem fonte é rejeitada.**        |
+| status        | não          | Validado em cozinha, Referenciado ou Não verificado (vazio = Não verificado) |
+
 ## O banco de dados
 
 - **No seu computador**, deixe `DATABASE_URL` vazio no `.env`. O app usa um banco local que

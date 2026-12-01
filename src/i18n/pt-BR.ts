@@ -19,7 +19,7 @@ export const ptBR = {
   "busca.dica": "Ex.: maracujá, aipim, manjericão",
   "busca.nenhum": "Nenhum ingrediente encontrado para “{termo}”.",
   "busca.achadoPor": "também chamado de {nome}",
-  "busca.quantidade": "{n} sugestões. Use as setas para escolher.",
+  "busca.quantidade": "Sugestões: {n}. Use as setas para escolher.",
   "busca.vazio": "Ainda não há ingredientes cadastrados.",
 
   "ingrediente.voltar": "Nova busca",
@@ -29,7 +29,7 @@ export const ptBR = {
   "ingrediente.origem": "Origem",
   "ingrediente.semCombinacoes": "Ainda não há combinações cadastradas para este ingrediente.",
   "ingrediente.nenhumaComFiltros": "Nenhuma combinação com esses filtros.",
-  "ingrediente.quantidade": "{n} combinações",
+  "ingrediente.quantidade": "Combinações: {n}",
 
   "tipo.QUIMICA": "Química",
   "tipo.CONTRASTE": "Contraste",
@@ -108,8 +108,8 @@ export const ptBR = {
   "admin.erroGeral": "Não foi possível salvar. Confira os campos marcados.",
   "admin.confirmarApagar": "Apagar “{nome}”? Isso não pode ser desfeito.",
   "admin.confirmarApagarIngrediente":
-    "Apagar “{nome}”? As {n} combinações dele também serão apagadas. Isso não pode ser desfeito.",
-  "admin.usos": "{n} combinações",
+    "Apagar “{nome}”? Todas as combinações dele (total: {n}) também serão apagadas. Isso não pode ser desfeito.",
+  "admin.usos": "combinações: {n}",
   "admin.resumo": "{i} ingredientes · {c} combinações · {f} fontes",
   "admin.dicaExemplo":
     "Há dados de EXEMPLO (fictícios) no banco. Para apagá-los, pare o app e rode: npm run exemplo:apagar",
@@ -148,6 +148,33 @@ export const ptBR = {
   "campo.fonte": "Fonte",
   "campo.fonte.semFontes": "Cadastre uma fonte antes de cadastrar combinações.",
   "campo.escolha": "— escolha —",
+
+  "importar.tipo": "O que você vai importar?",
+  "importar.tipo.fontes": "Fontes",
+  "importar.tipo.ingredientes": "Ingredientes",
+  "importar.tipo.combinacoes": "Combinações",
+  "importar.ordem":
+    "Importe nesta ordem: primeiro as fontes, depois os ingredientes, por último as combinações.",
+  "importar.modelos": "Modelos de planilha (abra no Excel, preencha e salve como CSV):",
+  "importar.arquivo": "Arquivo CSV",
+  "importar.previa": "Ver prévia (nada é gravado ainda)",
+  "importar.resumo":
+    "Novas: {novos} · Atualizam um cadastro existente: {atualiza} · Com erro (serão ignoradas): {erros}",
+  "importar.confirmar": "Importar as linhas válidas ({n})",
+  "importar.nenhumaValida":
+    "Nenhuma linha válida para importar. Corrija a planilha e envie de novo.",
+  "importar.linha": "Linha",
+  "importar.oque": "O quê",
+  "importar.situacao": "Situação",
+  "importar.acao.novo": "Nova",
+  "importar.acao.atualiza": "Atualiza",
+  "importar.acao.erro": "Erro",
+  "importar.feito": "Linhas gravadas: {n}.",
+  "importar.ignoradas": "Linhas com erro, ignoradas: {n}.",
+  "importar.falha": "Linha {n}: {erro}",
+  "importar.semArquivo": "Escolha um arquivo CSV.",
+  "importar.grande": "Arquivo grande demais (máximo 2 MB).",
+  "importar.outro": "Importar outro arquivo",
 } as const;
 
 export type ChaveDeTexto = keyof typeof ptBR;

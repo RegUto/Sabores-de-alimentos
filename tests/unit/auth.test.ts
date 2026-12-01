@@ -1,7 +1,15 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { criarLimite } from "@/auth/limite";
 import { conferirSenha, gerarHash } from "@/auth/senha";
-import { assinarSessao, sessaoValida } from "@/auth/sessao";
+import { assinarSessao, lerCookie, sessaoValida } from "@/auth/sessao";
+
+describe("lerCookie", () => {
+  it("acha o cookie certo no cabeçalho", () => {
+    expect(lerCookie("a=1; sabores_sessao=abc.def=; b=2", "sabores_sessao")).toBe("abc.def=");
+    expect(lerCookie("a=1", "sabores_sessao")).toBeUndefined();
+    expect(lerCookie("", "sabores_sessao")).toBeUndefined();
+  });
+});
 
 describe("senha", () => {
   it("confere a senha certa e recusa a errada", async () => {

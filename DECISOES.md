@@ -106,4 +106,29 @@ vale mover a busca para o servidor.
 ## 2026-12-01 — Validação num lugar só
 
 As regras de preenchimento (`src/dominio/validacao.ts`, com Zod, MIT) são usadas pelo admin
-e serão usadas pela importação de CSV. Assim as duas portas de entrada aceitam e recusam as mesmas coisas.
+e pela importação de CSV. Assim as duas portas de entrada aceitam e recusam as mesmas coisas.
+
+## 2026-12-01 — Importação de CSV
+
+- **Três planilhas separadas** (fontes, ingredientes, combinações), na ordem em que dependem
+  umas das outras. Combinações citam fonte e ingredientes **pelo nome** (ou sinônimo), que é
+  como você pensa nelas; ninguém precisa saber o "id".
+- **Prévia antes de gravar.** O texto do arquivo volta para o servidor na confirmação e é
+  conferido de novo (não confiamos no que o navegador diz que já conferiu).
+- **Linhas válidas entram, linhas com erro ficam de fora** e são listadas com o motivo.
+  Cada linha grava num "ponto de volta" do banco: se uma falhar, só ela é desfeita.
+- **Fonte de combinação precisa já existir.** A importação de combinações não cria fontes,
+  porque fonte nova exige licença conferida por você.
+- **Nome repetido atualiza** em vez de duplicar, para você poder corrigir a planilha e importar de novo.
+- **Excel brasileiro:** separador `;` ou `,`, cabeçalho com ou sem acento, arquivo em UTF-8
+  ou na codificação antiga do Windows (detectada automaticamente). Limite: 2 MB / 5000 linhas.
+- Leitura do CSV com **Papa Parse** (MIT).
+
+## 2026-12-01 — Leitura do cookie de login pelo cabeçalho
+
+No Next.js 16.4, em modo de desenvolvimento, ler o cookie com `cookies()` numa página logo
+depois de uma ação do servidor às vezes dispara um erro interno do próprio Next
+("does not match either cookies or mutableCookies"). Esse trecho do Next só existe em
+desenvolvimento. Para não ver o erro ao testar, a conferência de login lê o cookie direto do
+cabeçalho `Cookie` da requisição (`headers()`). Gravar e apagar o cookie continua com `cookies()`.
+Vale rever quando atualizar o Next.js.

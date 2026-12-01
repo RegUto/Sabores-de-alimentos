@@ -38,6 +38,21 @@ export async function sessaoValida(token: string | undefined): Promise<boolean> 
   }
 }
 
+/** Acha o valor de um cookie no cabeçalho "Cookie" da requisição ("a=1; b=2"). */
+export function lerCookie(cabecalho: string, nome: string): string | undefined {
+  for (const parte of cabecalho.split(";")) {
+    const [chave, ...resto] = parte.trim().split("=");
+    if (chave === nome) {
+      try {
+        return decodeURIComponent(resto.join("="));
+      } catch {
+        return undefined;
+      }
+    }
+  }
+  return undefined;
+}
+
 /** O admin está configurado no .env? */
 export function adminConfigurado(): boolean {
   return Boolean(
