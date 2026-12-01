@@ -10,10 +10,16 @@ export function preencher(texto: string, valores: Record<string, string | number
 /**
  * Busca um texto da interface pela chave e preenche os espaços {assim}.
  *
- * Exemplo: t("ingrediente.titulo", { nome: "Maracujá" })
+ * Exemplo: t("busca.nenhum", { termo: "xyz" })
  */
 export function t(chave: ChaveDeTexto, valores: Record<string, string | number> = {}): string {
   return preencher(ptBR[chave], valores);
+}
+
+/** Nome da categoria para mostrar na tela. Se não houver tradução, mostra o código. */
+export function nomeCategoria(codigo: string): string {
+  const chave = `categoria.${codigo}`;
+  return chave in ptBR ? ptBR[chave as ChaveDeTexto] : codigo;
 }
 
 export type { ChaveDeTexto };
