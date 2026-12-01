@@ -49,3 +49,28 @@ O plano foi aprovado sem resposta às perguntas; seguimos as sugestões. Todas p
 
 Usamos a fonte do próprio celular/computador (`system-ui`). Carrega instantaneamente,
 funciona offline e não depende de serviço externo. Tamanho base de 18px para leitura na cozinha.
+
+## 2026-12-01 — Modelo de dados
+
+- **Sinônimos numa tabela própria** (`sinonimos`), um por linha, com região opcional.
+  Cada sinônimo é único no banco inteiro, para "aipim" não apontar para dois ingredientes.
+- **A+B = B+A:** o ingrediente de menor id fica sempre na posição A. Duas regras do próprio
+  banco garantem isso: `a < b` e "o mesmo par + tipo só uma vez". Mesmo que o código erre, o banco recusa.
+- **Toda combinação exige fonte** (campo obrigatório) e **toda fonte exige licença** (campo
+  obrigatório e não pode ser só espaços). Uma fonte em uso não pode ser apagada.
+- **Fontes guardam "uso comercial permitido?"** (sim / não / incerto), para a auditoria de licenças.
+- **Categorias** ficam numa lista no código (`src/dominio/categorias.ts`) e não numa regra do banco:
+  criar uma categoria nova não exige migration. Tipo e status, que são fixos, são regras do banco.
+- **Nome normalizado** (sem acento, minúsculo) é gravado junto do nome, para a busca não
+  depender de extensões do Postgres.
+
+## 2026-12-01 — Dados de exemplo
+
+Ficam marcados com `exemplo = true` em todas as tabelas, têm "(exemplo)" no nome e uma
+explicação que diz ser fictícia. `npm run exemplo:apagar` remove tudo de uma vez, mas se
+recusa a apagar se alguma combinação real depender deles (para não perder dado seu por engano).
+
+## 2026-12-01 — Testes de banco na memória
+
+Os testes criam um PGlite vazio na memória para cada caso, aplicam as migrations reais e
+descartam no fim. Assim testam as regras de verdade do banco sem tocar nos seus dados.
