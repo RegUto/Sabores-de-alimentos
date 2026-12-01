@@ -74,3 +74,36 @@ recusa a apagar se alguma combinação real depender deles (para não perder dad
 
 Os testes criam um PGlite vazio na memória para cada caso, aplicam as migrations reais e
 descartam no fim. Assim testam as regras de verdade do banco sem tocar nos seus dados.
+
+## 2026-12-01 — Páginas leem o banco a cada visita
+
+As páginas chamam `connection()` antes de ler o banco: a leitura acontece quando alguém
+abre a página, e não na hora de montar o site (`npm run build`). Assim o build não precisa
+de banco e o que você cadastra aparece na hora. Se um dia o tráfego crescer, dá para
+guardar as páginas em cache e renová-las quando o admin salvar algo.
+
+## 2026-12-01 — Busca roda no celular
+
+A página inicial manda a lista de nomes (ingredientes + sinônimos) para o navegador uma
+vez, e a busca roda ali. Resultado instantâneo a cada letra, mesmo com internet fraca.
+Com alguns milhares de ingredientes a lista continua pequena. Se passar de ~20 mil,
+vale mover a busca para o servidor.
+
+## 2026-12-01 — Login do admin sem biblioteca de autenticação
+
+- Só existe um admin (você). E-mail e **resumo da senha** ficam em variáveis de ambiente;
+  não há tabela de usuários e nenhum dado pessoal de visitantes é guardado (LGPD).
+- Resumo da senha com **scrypt**, que já vem no Node.js (sem dependência extra).
+- Sessão num cookie assinado com **jose** (MIT), `httpOnly`, `sameSite=lax`, 7 dias,
+  sem e-mail dentro.
+- **Duas barreiras:** `src/proxy.ts` desvia quem não entrou, e `exigirAdmin()` é chamado
+  dentro de toda página e toda ação do admin. A segunda é a que vale; a primeira só evita
+  trabalho à toa. Seguimos o guia de autenticação do próprio Next.js 16.
+- **Limite de tentativas:** 5 erros → 15 minutos de bloqueio por endereço. Fica na memória
+  do servidor (em hospedagem com várias cópias, cada cópia conta separado).
+- `npm run admin:configurar` grava tudo no `.env` para você não precisar mexer à mão.
+
+## 2026-12-01 — Validação num lugar só
+
+As regras de preenchimento (`src/dominio/validacao.ts`, com Zod, MIT) são usadas pelo admin
+e serão usadas pela importação de CSV. Assim as duas portas de entrada aceitam e recusam as mesmas coisas.

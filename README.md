@@ -16,10 +16,11 @@ Você precisa do **Node.js 24 ou mais novo** (o projeto usa o 26 LTS) e do **Git
    npm install
    ```
 
-3. Copie o modelo de configurações e preencha (veja os comentários dentro dele):
+3. Configure o seu login de admin. O comando cria o arquivo `.env` (se ainda não existir),
+   pergunta seu e-mail e uma senha, e grava ali só o "resumo" da senha:
 
    ```powershell
-   Copy-Item .env.example .env
+   npm run admin:configurar
    ```
 
 4. Prepare o banco local e, se quiser, crie os dados de exemplo (fictícios):
@@ -36,6 +37,18 @@ Você precisa do **Node.js 24 ou mais novo** (o projeto usa o 26 LTS) e do **Git
    ```
 
 6. Abra http://localhost:3000 no navegador.
+
+## Área admin
+
+Endereço: http://localhost:3000/admin (no site publicado: `seu-endereco/admin`).
+
+- Lá você cadastra, edita e apaga **fontes**, **ingredientes** e **combinações**.
+- **Comece pelas fontes:** toda combinação precisa de uma fonte, e toda fonte precisa de licença.
+- Ao cadastrar uma combinação, a ordem dos ingredientes não importa: A+B e B+A são a mesma.
+  Se ela já existir com o mesmo tipo, o app avisa.
+- **Trocar a senha:** rode `npm run admin:configurar` de novo e reinicie o app.
+- **Proteção:** todas as páginas e ações do admin conferem o login **no servidor**. Depois de
+  5 senhas erradas, o login fica bloqueado por 15 minutos.
 
 ## O banco de dados
 
@@ -73,17 +86,18 @@ ingrediente ou fonte de exemplo, o comando não apaga nada e mostra quais são, 
 
 ## Comandos úteis
 
-| Comando                  | O que faz                                                     |
-| ------------------------ | ------------------------------------------------------------- |
-| `npm run dev`            | Roda o app no seu computador                                  |
-| `npm test`               | Roda os testes de lógica                                      |
-| `npm run lint`           | Procura erros comuns no código                                |
-| `npm run typecheck`      | Confere os tipos do TypeScript                                |
-| `npm run format`         | Formata todo o código no padrão                               |
-| `npm run db:migrar`      | Aplica no banco as mudanças da pasta `drizzle/`               |
-| `npm run db:gerar`       | Cria uma migration nova depois de mudar `src/dados/schema.ts` |
-| `npm run exemplo:criar`  | Cria os dados de exemplo (fictícios)                          |
-| `npm run exemplo:apagar` | Apaga todos os dados de exemplo                               |
+| Comando                    | O que faz                                                     |
+| -------------------------- | ------------------------------------------------------------- |
+| `npm run dev`              | Roda o app no seu computador                                  |
+| `npm test`                 | Roda os testes de lógica                                      |
+| `npm run lint`             | Procura erros comuns no código                                |
+| `npm run typecheck`        | Confere os tipos do TypeScript                                |
+| `npm run format`           | Formata todo o código no padrão                               |
+| `npm run db:migrar`        | Aplica no banco as mudanças da pasta `drizzle/`               |
+| `npm run db:gerar`         | Cria uma migration nova depois de mudar `src/dados/schema.ts` |
+| `npm run exemplo:criar`    | Cria os dados de exemplo (fictícios)                          |
+| `npm run exemplo:apagar`   | Apaga todos os dados de exemplo                               |
+| `npm run admin:configurar` | Define (ou troca) o e-mail e a senha do admin                 |
 
 ## Documentos
 
