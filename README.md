@@ -3,7 +3,9 @@
 App de consulta de combinações de sabor para chefs: digite um ingrediente e veja com o que
 ele combina e **por quê**.
 
-> Projeto em construção. Este README é atualizado a cada etapa.
+Funciona no celular como app instalável (PWA) e abre sem internet as páginas que você já
+visitou. Toda combinação mostra o tipo (Química, Contraste ou Tradição), a intensidade,
+a explicação, o quanto foi verificada e de qual fonte veio, com a licença.
 
 ## Como rodar no seu computador
 
@@ -140,6 +142,77 @@ npm run exemplo:apagar
 Seus dados reais não são tocados. Se alguma combinação real estiver ligada a um
 ingrediente ou fonte de exemplo, o comando não apaga nada e mostra quais são, para você corrigir antes.
 
+## Testes
+
+```powershell
+npm test
+```
+
+Testa a lógica (busca, filtros, validação, importação, login) e as regras do banco,
+num banco temporário na memória. Leva cerca de 1 minuto.
+
+```powershell
+npm run test:e2e
+```
+
+Testa o app de verdade num navegador que imita um celular: busca, filtros, área admin
+e uso sem internet. Ele monta a versão de produção e sobe uma cópia na porta 3100, com um
+banco descartável (`dados-locais/e2e`) e um admin de teste. Leva uns 2 minutos.
+Na primeira vez no computador, instale o navegador dos testes: `npx playwright install chromium`.
+
+## Deploy (colocar na internet)
+
+O caminho sugerido usa dois serviços com plano gratuito: **Supabase** (o banco) e **Vercel** (o app).
+
+### 1. Criar o banco no Supabase
+
+1. Crie uma conta em supabase.com e um projeto novo. Anote a senha do banco que você escolher.
+   Região sugerida: São Paulo (`sa-east-1`).
+2. No projeto, clique em **Connect** e copie dois endereços (troque `[YOUR-PASSWORD]` pela senha):
+   - **Session pooler** (porta 5432): para criar as tabelas a partir do seu computador.
+   - **Transaction pooler** (porta 6543): para o app na Vercel.
+
+### 2. Criar as tabelas no Supabase
+
+No seu computador, rode as migrations apontando para o Supabase. A variável vale só
+para esta janela do PowerShell, e o seu `.env` não muda:
+
+```powershell
+$env:DATABASE_URL = "COLE-AQUI-O-ENDERECO-SESSION-POOLER"
+npm run db:migrar
+Remove-Item Env:DATABASE_URL
+```
+
+Repita isso sempre que uma etapa nova trouxer arquivos novos na pasta `drizzle/`.
+
+### 3. Publicar na Vercel
+
+1. Suba o projeto para um repositório **privado** no GitHub.
+2. Crie uma conta em vercel.com, clique em **Add New > Project** e escolha o repositório.
+3. Em **Environment Variables**, cadastre:
+
+   | Nome                  | Valor                                                                                      |
+   | --------------------- | ------------------------------------------------------------------------------------------ |
+   | `DATABASE_URL`        | o endereço **Transaction pooler** (porta 6543)                                             |
+   | `ADMIN_EMAIL`         | igual ao do seu `.env`                                                                     |
+   | `ADMIN_PASSWORD_HASH` | igual ao do seu `.env`                                                                     |
+   | `SESSION_SECRET`      | igual ao do seu `.env` (ou rode `npm run admin:configurar` num `.env` novo para ter outro) |
+
+4. Clique em **Deploy**. A Vercel dá um endereço com `https://`, que é obrigatório para o
+   celular oferecer "Instalar app" / "Adicionar à tela de início".
+
+Se `DATABASE_URL` estiver faltando, o app avisa com uma mensagem clara em vez de
+funcionar pela metade.
+
+### Depois de publicar
+
+- O banco do Supabase começa **vazio**. Cadastre seus dados pelo admin (`/admin`) ou pela importação de CSV.
+- Para testar com os dados de exemplo no Supabase, use o mesmo truque do passo 2 com
+  `npm run exemplo:criar`, e depois `npm run exemplo:apagar`.
+- Cada `git push` na branch principal publica uma versão nova automaticamente.
+- **Atualizou o app e ele não mudou no celular?** Feche e abra o app: o ajudante offline
+  busca a versão nova a cada abertura.
+
 ## Comandos úteis
 
 | Comando                    | O que faz                                                     |
@@ -154,6 +227,8 @@ ingrediente ou fonte de exemplo, o comando não apaga nada e mostra quais são, 
 | `npm run exemplo:criar`    | Cria os dados de exemplo (fictícios)                          |
 | `npm run exemplo:apagar`   | Apaga todos os dados de exemplo                               |
 | `npm run admin:configurar` | Define (ou troca) o e-mail e a senha do admin                 |
+| `npm run test:e2e`         | Testa o app num navegador de celular simulado                 |
+| `npm run build`            | Monta a versão de produção (a Vercel faz isso sozinha)        |
 
 ## Documentos
 

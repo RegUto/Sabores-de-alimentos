@@ -16,7 +16,9 @@
     "db:migrar": "tsx scripts/migrar.ts",
     "exemplo:criar": "tsx scripts/exemplo-criar.ts",
     "exemplo:apagar": "tsx scripts/exemplo-apagar.ts",
-    "admin:configurar": "tsx scripts/admin-configurar.ts"
+    "admin:configurar": "tsx scripts/admin-configurar.ts",
+    "test:e2e": "playwright test",
+    "e2e:servidor": "tsx scripts/e2e-preparar.ts && next build && next start -p 3100"
   },
   "dependencies": {
     "@electric-sql/pglite": "^0.6.1",
@@ -31,6 +33,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@playwright/test": "^1.65.1",
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^26.6.11",
     "@types/papaparse": "^5.5.2",

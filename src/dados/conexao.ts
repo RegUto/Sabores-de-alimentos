@@ -27,13 +27,24 @@ type Conexao = {
 function abrir(): Conexao {
   const url = process.env.DATABASE_URL?.trim();
   if (url) {
-    // prepare: false é exigido pelo "pooler" do Supabase.
-    const cliente = postgres(url, { prepare: false, max: 5 });
+    const local = /@(localhost|127\.0\.0\.1)[:/]/.test(url);
+    const cliente = postgres(url, {
+      prepare: false, // exigido pelo "pooler" do Supabase
+      max: 5,
+      ssl: local ? false : "require", // fora do seu computador, conexão sempre criptografada
+    });
     return {
       banco: drizzlePostgres({ client: cliente, schema }) as unknown as Banco,
       tipo: "postgres",
       fechar: () => cliente.end(),
     };
+  }
+  if (process.env.VERCEL) {
+    // Na Vercel os arquivos são apagados a cada reinício: o banco local perderia tudo.
+    throw new Error(
+      "DATABASE_URL não configurada. Na Vercel, cadastre o endereço do banco do Supabase " +
+        "em Settings > Environment Variables (veja o README, seção Deploy).",
+    );
   }
   const pasta = process.env.PASTA_BANCO_LOCAL?.trim() || "./dados-locais/pglite";
   mkdirSync(pasta, { recursive: true });

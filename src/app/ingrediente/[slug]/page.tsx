@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
@@ -11,6 +12,13 @@ import { filtrarEAgrupar, lerFiltros } from "@/dominio/combinacoes";
 import { nomeCategoria, t } from "@/i18n";
 
 type Props = PageProps<"/ingrediente/[slug]">;
+
+/** Título da aba: "Maracujá · Sabores". */
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  await connection();
+  const ingrediente = await buscarIngrediente(banco(), (await params).slug);
+  return { title: ingrediente?.nome ?? t("ingrediente.naoEncontrado") };
+}
 
 /** Lê o banco a cada visita (e não na hora de montar o site). */
 async function Conteudo({ params, searchParams }: Props) {
@@ -66,7 +74,9 @@ async function Conteudo({ params, searchParams }: Props) {
         <p className="mt-8 text-lg">{t("ingrediente.semCombinacoes")}</p>
       ) : (
         <>
-          <FormFiltros filtros={filtros} slug={slug} />
+          {/* A "key" faz o formulário ser montado de novo quando os filtros mudam
+              (ex.: depois de "Limpar filtros"); sem isso as caixas mostrariam o filtro antigo. */}
+          <FormFiltros key={JSON.stringify(filtros)} filtros={filtros} slug={slug} />
 
           {grupos.length === 0 && (
             <p className="mt-8 text-lg">{t("ingrediente.nenhumaComFiltros")}</p>

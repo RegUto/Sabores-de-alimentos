@@ -132,3 +132,46 @@ depois de uma ação do servidor às vezes dispara um erro interno do próprio N
 desenvolvimento. Para não ver o erro ao testar, a conferência de login lê o cookie direto do
 cabeçalho `Cookie` da requisição (`headers()`). Gravar e apagar o cookie continua com `cookies()`.
 Vale rever quando atualizar o Next.js.
+
+## 2026-12-01 — PWA sem Serwist (mudança em relação ao plano)
+
+O plano previa o Serwist para o funcionamento offline. Trocamos por um service worker
+pequeno, escrito à mão (`public/sw.js`, ~60 linhas), porque:
+
+- o Serwist depende de um plugin de empacotamento, e o Next.js 16 usa o Turbopack, com o
+  qual a integração ainda é limitada;
+- o que precisamos é simples: guardar as páginas públicas já visitadas (internet primeiro,
+  cópia guardada quando cair) e os arquivos fixos do app. A área admin nunca é guardada.
+
+Manifesto e ícones são gerados pelo próprio Next.js (`app/manifest.ts`, `app/icones/`),
+sem arquivo de imagem nem biblioteca extra. Para forçar os celulares a descartar cópias
+antigas, mude `VERSAO` em `public/sw.js`.
+
+## 2026-12-01 — Otimização de imagens desligada
+
+O app não usa fotos. Com `images.unoptimized`, o Next.js não carrega a biblioteca `sharp`,
+cujo arquivo nativo foi bloqueado pela política de segurança do Windows neste computador
+(erro 4551) e derrubou o servidor de desenvolvimento uma vez. Se um dia houver fotos de
+ingredientes, rever isto.
+
+## 2026-12-01 — Testes no navegador (Playwright)
+
+Rodam contra a **versão de produção** (`next build` + `next start`), simulando um celular
+(Pixel 7), numa cópia na porta 3100 com banco descartável (`dados-locais/e2e`) e admin de
+teste. Cobrem: busca por sinônimo e com erro de digitação, uso só pelo teclado, agrupamento
+e ordem, filtros, proteção e login do admin, manifesto e abertura sem internet.
+Ficou de fora uma ferramenta automática de acessibilidade (a mais usada, axe-core, tem
+licença MPL, que não é das permissivas pedidas). Acessibilidade foi tratada à mão: rótulos
+em todos os campos, contorno de foco visível, selos com símbolo + texto (não só cor), letra
+base de 18px, `lang="pt-BR"` e título por página.
+
+## 2026-12-01 — Deploy: Vercel + Supabase
+
+- O app usa o endereço **Transaction pooler** do Supabase (porta 6543, `prepare: false`),
+  indicado para servidores que ligam e desligam como os da Vercel. As migrations rodam do
+  seu computador pelo **Session pooler**.
+- Conexão com o banco sempre criptografada (SSL) fora do seu computador.
+- Na Vercel, sem `DATABASE_URL` o app para com uma mensagem clara, em vez de usar o banco
+  local (que lá seria apagado a cada reinício).
+- Não foi possível testar contra um Supabase de verdade durante a construção (não havia
+  conta); os testes usam o mesmo PostgreSQL via PGlite.
