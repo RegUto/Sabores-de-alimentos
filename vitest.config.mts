@@ -9,5 +9,6 @@ export default defineConfig({
     include: ["tests/unit/**/*.test.ts"],
     // Cada teste de banco cria um banco na memória; dá tempo para isso.
     testTimeout: 30000,
+    hookTimeout: 30000,
   },
 });
