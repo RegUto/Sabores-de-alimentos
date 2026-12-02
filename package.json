@@ -18,7 +18,8 @@
     "exemplo:apagar": "tsx scripts/exemplo-apagar.ts",
     "admin:configurar": "tsx scripts/admin-configurar.ts",
     "test:e2e": "playwright test",
-    "e2e:servidor": "tsx scripts/e2e-preparar.ts && next build && next start -p 3100"
+    "e2e:servidor": "tsx scripts/e2e-preparar.ts && next build && next start -p 3100",
+    "db:migrar:producao": "tsx scripts/migrar.ts --producao"
   },
   "dependencies": {
     "@electric-sql/pglite": "^0.6.1",

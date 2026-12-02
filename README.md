@@ -174,16 +174,23 @@ O caminho sugerido usa dois serviços com plano gratuito: **Supabase** (o banco)
 
 ### 2. Criar as tabelas no Supabase
 
-No seu computador, rode as migrations apontando para o Supabase. A variável vale só
-para esta janela do PowerShell, e o seu `.env` não muda:
+1. Na pasta do projeto, crie um arquivo chamado `.env.producao` (no Bloco de Notas: Salvar como,
+   tipo "Todos os arquivos") com uma linha só:
 
-```powershell
-$env:DATABASE_URL = "COLE-AQUI-O-ENDERECO-SESSION-POOLER"
-npm run db:migrar
-Remove-Item Env:DATABASE_URL
-```
+   ```
+   DATABASE_URL=COLE-AQUI-O-ENDERECO-SESSION-POOLER
+   ```
 
-Repita isso sempre que uma etapa nova trouxer arquivos novos na pasta `drizzle/`.
+   Esse arquivo guarda a senha do banco e **nunca vai para o git** (já está ignorado).
+   O seu `.env` continua apontando para o banco local.
+
+2. Rode:
+
+   ```powershell
+   npm run db:migrar:producao
+   ```
+
+Repita o passo 2 sempre que uma atualização trouxer arquivos novos na pasta `drizzle/`.
 
 ### 3. Publicar na Vercel
 
@@ -207,8 +214,8 @@ funcionar pela metade.
 ### Depois de publicar
 
 - O banco do Supabase começa **vazio**. Cadastre seus dados pelo admin (`/admin`) ou pela importação de CSV.
-- Para testar com os dados de exemplo no Supabase, use o mesmo truque do passo 2 com
-  `npm run exemplo:criar`, e depois `npm run exemplo:apagar`.
+- Para testar com os dados de exemplo no Supabase: `npm run exemplo:criar -- --producao`,
+  e depois `npm run exemplo:apagar -- --producao`.
 - Cada `git push` na branch principal publica uma versão nova automaticamente.
 - **Atualizou o app e ele não mudou no celular?** Feche e abra o app: o ajudante offline
   busca a versão nova a cada abertura.
