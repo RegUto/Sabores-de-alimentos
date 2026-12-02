@@ -175,3 +175,11 @@ base de 18px, `lang="pt-BR"` e título por página.
   local (que lá seria apagado a cada reinício).
 - Não foi possível testar contra um Supabase de verdade durante a construção (não havia
   conta); os testes usam o mesmo PostgreSQL via PGlite.
+
+## 2026-12-02 — Região: banco em Oregon, app perto dele
+
+O projeto do Supabase foi criado em Oregon (`us-west-2`) e decidimos mantê-lo lá.
+Para as consultas ao banco não atravessarem o continente a cada página, o app na Vercel
+roda em Portland (`pdx1`, definido em `vercel.json`), ao lado do banco. Quem acessa do
+Brasil espera a distância uma vez por página, e não uma vez por consulta.
+Se um dia o banco mudar para São Paulo, troque `pdx1` por `gru1`.
