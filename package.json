@@ -20,7 +20,8 @@
     "test:e2e": "playwright test",
     "e2e:servidor": "tsx scripts/e2e-preparar.ts && next build && next start -p 3100",
     "db:migrar:producao": "tsx scripts/migrar.ts --producao",
-    "db:senha-producao": "tsx scripts/producao-senha.ts"
+    "db:senha-producao": "tsx scripts/producao-senha.ts",
+    "vercel:variaveis": "tsx scripts/vercel-variaveis.ts"
   },
   "dependencies": {
     "@electric-sql/pglite": "^0.6.1",
