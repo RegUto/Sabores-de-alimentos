@@ -113,7 +113,16 @@ async function planejar(
         gravar = (b) => salvarFonte(b, dados, id);
       }
     } else if (tipo === "ingredientes") {
-      const r = esquemaIngrediente.safeParse(converterIngrediente(campos));
+      // A fonte do ingrediente é opcional; se vier, precisa estar cadastrada.
+      const nomeFonte = (campos.fonte ?? "").trim();
+      const fonteId = nomeFonte ? mapas.fontePorNome.get(normalizar(nomeFonte)) : undefined;
+      if (nomeFonte && !fonteId) {
+        erros.push(`Fonte “${nomeFonte}” não cadastrada. Cadastre-a (com a licença) antes.`);
+      }
+      const r = esquemaIngrediente.safeParse({
+        ...converterIngrediente(campos),
+        fonteId: fonteId ?? "",
+      });
       descricao = campos.nome || "(sem nome)";
       if (!r.success) erros.push(...Object.values(errosPorCampo(r.error)));
       else {

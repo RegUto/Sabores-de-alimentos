@@ -53,3 +53,7 @@ next-env.d.ts
 
 # Ligação local com o projeto da Vercel (criada por npx vercel link)
 .vercel
+
+# Arquivos temporários do script do Wikidata (as planilhas geradas ficam no git)
+/dados-fontes/saida/cache-buscas.json
+/dados-fontes/saida/log.txt

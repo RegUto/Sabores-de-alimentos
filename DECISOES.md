@@ -213,3 +213,25 @@ Cada teste de banco cria um PostgreSQL inteiro na memória. Rodando vários arqu
 mesmo tempo num computador com pouca memória livre (~200 MB), tudo ficava lento a ponto
 de estourar o tempo. Agora roda um arquivo por vez (`fileParallelism: false`): cerca de
 2,5 minutos, mas estável.
+
+## 2026-12-03 — Dados de base: só fontes CC0 (domínio público)
+
+Decisão do dono do projeto: para não correr risco com dados protegidos, a base de
+ingredientes e (depois) os compostos químicos vêm **só de fontes CC0**: Wikidata (inclui o
+LOTUS, sobre compostos em plantas) e, se precisar, USDA FoodData Central. Bases com uso
+comercial proibido ou licença incerta ficaram de fora (FlavorDB, FooDB, Flavornet, VCF,
+FlavorGraph, dados do Fenaroli). O levantamento completo, com links, está na conversa de
+3/12/2026 e resumido em `docs/licencas/LEIA-ME.md`.
+
+Como fica rastreável:
+
+- **Ingredientes ganharam `fonte_id` e `referencia`** (migration 0001): de onde veio o cadastro
+  e o link do item na fonte (ex.: o item do Wikidata). Uma fonte em uso por ingredientes
+  também não pode ser apagada.
+- **Página pública "Créditos e licenças"** (`/creditos`), montada a partir das fontes cadastradas.
+- **Cópia datada da página de licença** de cada fonte em `docs/licencas/`.
+- O script `npm.cmd run fontes:wikidata` lê a lista editorial `dados-fontes/lista-ingredientes.txt`
+  (quais ingredientes e em que categoria: escolha nossa) e busca no Wikidata nome oficial,
+  nomes regionais, inglês, descrição e nome científico. Confere se o item é alimento ou planta;
+  o que fica em dúvida vai para `revisar.csv`, e nada entra no banco sem passar pelo
+  importador do admin.

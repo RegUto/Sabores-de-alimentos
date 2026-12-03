@@ -182,9 +182,17 @@ type Ingrediente = {
   descricao: string | null;
   origem: string | null;
   sinonimosTexto: string;
+  fonteId: number | null;
+  referencia: string | null;
 };
 
-export function FormIngrediente({ ingrediente }: { ingrediente?: Ingrediente }) {
+export function FormIngrediente({
+  ingrediente,
+  fontes,
+}: {
+  ingrediente?: Ingrediente;
+  fontes: { id: number; nome: string; licenca: string }[];
+}) {
   const [e, acao, pendente] = useActionState(salvarIngredienteAcao, inicial);
   const erro = (c: string) => e.erros?.[c];
   const i = ingrediente;
@@ -230,6 +238,22 @@ export function FormIngrediente({ ingrediente }: { ingrediente?: Ingrediente }) 
         rotulo={t("campo.origem")}
         dica={t("campo.origem.dica")}
         valor={valor(e, "origem", i?.origem)}
+      />
+      <CampoEscolha
+        nome="fonteId"
+        rotulo={t("campo.fonteIngrediente")}
+        dica={t("campo.fonteIngrediente.dica")}
+        valor={valor(e, "fonteId", i?.fonteId)}
+        vazio={t("campo.semFonte")}
+        opcoes={fontes.map((f) => ({ valor: f.id, texto: `${f.nome} (${f.licenca})` }))}
+        erro={erro("fonteId")}
+      />
+      <CampoTexto
+        nome="referencia"
+        rotulo={t("campo.referencia")}
+        dica={t("campo.referencia.dica")}
+        valor={valor(e, "referencia", i?.referencia)}
+        erro={erro("referencia")}
       />
       <Rodape pendente={pendente} voltar="/admin/ingredientes" />
     </form>

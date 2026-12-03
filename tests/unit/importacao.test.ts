@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import type { Banco } from "@/dados/conexao";
 import { carregarIndice } from "@/dados/consultas/indice";
 import { buscarIngrediente, listarCombinacoes } from "@/dados/consultas/ingrediente";
+import { apagarFonte } from "@/dados/gravacao";
 import { aplicarImportacao, planejarImportacao } from "@/dados/importacao";
 import { bancoDeTeste } from "../ajuda/banco-de-teste";
 
@@ -92,5 +93,26 @@ describe("importação de CSV", () => {
     expect((await planejarImportacao(banco, "fontes", "nome;tipo;licenca\n")).erroGeral).toMatch(
       /vazia/,
     );
+  });
+
+  it("ingrediente pode trazer fonte e referência; fonte desconhecida é recusada", async () => {
+    await aplicarImportacao(banco, "fontes", FONTES);
+    const planilha = [
+      "nome;categoria;fonte;referencia",
+      "Cupuaçu;fruta;Minha cozinha;https://www.wikidata.org/wiki/Q1",
+      "Bacuri;fruta;Fonte que não existe;",
+    ].join("\n");
+    const previa = await planejarImportacao(banco, "ingredientes", planilha);
+    expect(previa.linhas.map((l) => l.acao)).toEqual(["novo", "erro"]);
+    expect(previa.linhas[1]?.erros.join(" ")).toMatch(/não cadastrada/);
+
+    await aplicarImportacao(banco, "ingredientes", planilha);
+    const cupuacu = await buscarIngrediente(banco, "cupuacu");
+    expect(cupuacu?.fonte?.nome).toBe("Minha cozinha");
+    expect(cupuacu?.referencia).toBe("https://www.wikidata.org/wiki/Q1");
+
+    // Fonte usada por ingrediente não pode ser apagada.
+    const id = cupuacu!.fonteId!;
+    await expect(apagarFonte(banco, id)).rejects.toThrow(/usada por ingredientes/);
   });
 });

@@ -22,7 +22,7 @@ export const COLUNAS: Record<TipoImportacao, { obrigatorias: string[]; opcionais
   },
   ingredientes: {
     obrigatorias: ["nome", "categoria"],
-    opcionais: ["sinonimos", "nome_ingles", "descricao", "origem"],
+    opcionais: ["sinonimos", "nome_ingles", "descricao", "origem", "fonte", "referencia"],
   },
   combinacoes: {
     obrigatorias: ["ingrediente_a", "ingrediente_b", "tipo", "intensidade", "explicacao", "fonte"],
@@ -120,6 +120,7 @@ export function converterIngrediente(c: Record<string, string>): Record<string, 
     nomeIngles: c.nome_ingles ?? "",
     descricao: c.descricao ?? "",
     origem: c.origem ?? "",
+    referencia: c.referencia ?? "",
   };
 }
 

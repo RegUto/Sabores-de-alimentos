@@ -46,6 +46,16 @@ export async function apagarFonte(banco: Banco, id: number): Promise<void> {
       "Esta fonte é usada por combinações e não pode ser apagada. Troque a fonte dessas combinações antes.",
     );
   }
+  const usadaEmIngrediente = await banco
+    .select({ id: ingredientes.id })
+    .from(ingredientes)
+    .where(eq(ingredientes.fonteId, id))
+    .limit(1);
+  if (usadaEmIngrediente.length) {
+    throw new ErroDeCadastro(
+      "Esta fonte é usada por ingredientes e não pode ser apagada. Troque a fonte desses ingredientes antes.",
+    );
+  }
   // O próprio banco também recusa apagar fonte em uso (regra "restrict"), por segurança.
   await banco.delete(fontes).where(eq(fontes.id, id));
 }
@@ -126,6 +136,8 @@ export async function salvarIngrediente(
       categoria: dados.categoria,
       descricao: dados.descricao,
       origem: dados.origem,
+      fonteId: dados.fonteId,
+      referencia: dados.referencia,
     };
     let ingredienteId: number;
     try {

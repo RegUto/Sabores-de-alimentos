@@ -1,0 +1,573 @@
+{
+  "id": "b98d9e1f-789a-4264-9464-a9ea89c8aae0",
+  "prevId": "2daf6c6f-e3e5-4773-b6c0-21cac5d4e3cd",
+  "version": "7",
+  "dialect": "postgresql",
+  "tables": {
+    "public.combinacoes": {
+      "name": "combinacoes",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "ingrediente_a_id": {
+          "name": "ingrediente_a_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "ingrediente_b_id": {
+          "name": "ingrediente_b_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "tipo": {
+          "name": "tipo",
+          "type": "tipo_combinacao",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "intensidade": {
+          "name": "intensidade",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "explicacao": {
+          "name": "explicacao",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "status": {
+          "name": "status",
+          "type": "status_combinacao",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'NAO_VERIFICADO'"
+        },
+        "fonte_id": {
+          "name": "fonte_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "exemplo": {
+          "name": "exemplo",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "criado_em": {
+          "name": "criado_em",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "atualizado_em": {
+          "name": "atualizado_em",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "combinacoes_par_tipo_unico": {
+          "name": "combinacoes_par_tipo_unico",
+          "columns": [
+            {
+              "expression": "ingrediente_a_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "ingrediente_b_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "tipo",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "combinacoes_ingrediente_b": {
+          "name": "combinacoes_ingrediente_b",
+          "columns": [
+            {
+              "expression": "ingrediente_b_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "combinacoes_ingrediente_a_id_ingredientes_id_fk": {
+          "name": "combinacoes_ingrediente_a_id_ingredientes_id_fk",
+          "tableFrom": "combinacoes",
+          "tableTo": "ingredientes",
+          "columnsFrom": [
+            "ingrediente_a_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "combinacoes_ingrediente_b_id_ingredientes_id_fk": {
+          "name": "combinacoes_ingrediente_b_id_ingredientes_id_fk",
+          "tableFrom": "combinacoes",
+          "tableTo": "ingredientes",
+          "columnsFrom": [
+            "ingrediente_b_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "combinacoes_fonte_id_fontes_id_fk": {
+          "name": "combinacoes_fonte_id_fontes_id_fk",
+          "tableFrom": "combinacoes",
+          "tableTo": "fontes",
+          "columnsFrom": [
+            "fonte_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "combinacoes_a_menor_que_b": {
+          "name": "combinacoes_a_menor_que_b",
+          "value": "\"combinacoes\".\"ingrediente_a_id\" < \"combinacoes\".\"ingrediente_b_id\""
+        },
+        "combinacoes_intensidade_1_a_3": {
+          "name": "combinacoes_intensidade_1_a_3",
+          "value": "\"combinacoes\".\"intensidade\" between 1 and 3"
+        },
+        "combinacoes_explicacao_preenchida": {
+          "name": "combinacoes_explicacao_preenchida",
+          "value": "length(trim(\"combinacoes\".\"explicacao\")) > 0"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.fontes": {
+      "name": "fontes",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "nome": {
+          "name": "nome",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "url": {
+          "name": "url",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "tipo": {
+          "name": "tipo",
+          "type": "tipo_fonte",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "licenca": {
+          "name": "licenca",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "uso_comercial": {
+          "name": "uso_comercial",
+          "type": "uso_comercial",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'INCERTO'"
+        },
+        "acessado_em": {
+          "name": "acessado_em",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "observacoes": {
+          "name": "observacoes",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "exemplo": {
+          "name": "exemplo",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "criado_em": {
+          "name": "criado_em",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "atualizado_em": {
+          "name": "atualizado_em",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "fontes_nome_preenchido": {
+          "name": "fontes_nome_preenchido",
+          "value": "length(trim(\"fontes\".\"nome\")) > 0"
+        },
+        "fontes_licenca_preenchida": {
+          "name": "fontes_licenca_preenchida",
+          "value": "length(trim(\"fontes\".\"licenca\")) > 0"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.ingredientes": {
+      "name": "ingredientes",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "slug": {
+          "name": "slug",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "nome": {
+          "name": "nome",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "nome_normalizado": {
+          "name": "nome_normalizado",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "nome_ingles": {
+          "name": "nome_ingles",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "categoria": {
+          "name": "categoria",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "descricao": {
+          "name": "descricao",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "origem": {
+          "name": "origem",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "fonte_id": {
+          "name": "fonte_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "referencia": {
+          "name": "referencia",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "exemplo": {
+          "name": "exemplo",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "criado_em": {
+          "name": "criado_em",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "atualizado_em": {
+          "name": "atualizado_em",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "ingredientes_nome_normalizado_unico": {
+          "name": "ingredientes_nome_normalizado_unico",
+          "columns": [
+            {
+              "expression": "nome_normalizado",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "ingredientes_fonte": {
+          "name": "ingredientes_fonte",
+          "columns": [
+            {
+              "expression": "fonte_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "ingredientes_fonte_id_fontes_id_fk": {
+          "name": "ingredientes_fonte_id_fontes_id_fk",
+          "tableFrom": "ingredientes",
+          "tableTo": "fontes",
+          "columnsFrom": [
+            "fonte_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "ingredientes_slug_unique": {
+          "name": "ingredientes_slug_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "slug"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "ingredientes_nome_preenchido": {
+          "name": "ingredientes_nome_preenchido",
+          "value": "length(trim(\"ingredientes\".\"nome\")) > 0"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.sinonimos": {
+      "name": "sinonimos",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "ingrediente_id": {
+          "name": "ingrediente_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "nome": {
+          "name": "nome",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "nome_normalizado": {
+          "name": "nome_normalizado",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "regiao": {
+          "name": "regiao",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {
+        "sinonimos_nome_normalizado_unico": {
+          "name": "sinonimos_nome_normalizado_unico",
+          "columns": [
+            {
+              "expression": "nome_normalizado",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "sinonimos_ingrediente": {
+          "name": "sinonimos_ingrediente",
+          "columns": [
+            {
+              "expression": "ingrediente_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "sinonimos_ingrediente_id_ingredientes_id_fk": {
+          "name": "sinonimos_ingrediente_id_ingredientes_id_fk",
+          "tableFrom": "sinonimos",
+          "tableTo": "ingredientes",
+          "columnsFrom": [
+            "ingrediente_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    }
+  },
+  "enums": {
+    "public.status_combinacao": {
+      "name": "status_combinacao",
+      "schema": "public",
+      "values": [
+        "VALIDADO_EM_COZINHA",
+        "REFERENCIADO",
+        "NAO_VERIFICADO"
+      ]
+    },
+    "public.tipo_combinacao": {
+      "name": "tipo_combinacao",
+      "schema": "public",
+      "values": [
+        "QUIMICA",
+        "CONTRASTE",
+        "TRADICAO"
+      ]
+    },
+    "public.tipo_fonte": {
+      "name": "tipo_fonte",
+      "schema": "public",
+      "values": [
+        "ARTIGO_CIENTIFICO",
+        "BANCO_DE_DADOS",
+        "LIVRO",
+        "PRATICA_PROPRIA",
+        "OUTRO"
+      ]
+    },
+    "public.uso_comercial": {
+      "name": "uso_comercial",
+      "schema": "public",
+      "values": [
+        "SIM",
+        "NAO",
+        "INCERTO"
+      ]
+    }
+  },
+  "schemas": {},
+  "sequences": {},
+  "roles": {},
+  "policies": {},
+  "views": {},
+  "_meta": {
+    "columns": {},
+    "schemas": {},
+    "tables": {}
+  }
+}

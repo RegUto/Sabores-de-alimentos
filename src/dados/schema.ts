@@ -92,11 +92,16 @@ export const ingredientes = pgTable(
     categoria: text("categoria").notNull(),
     descricao: text("descricao"),
     origem: text("origem"),
+    /** De onde veio o cadastro (opcional). Fonte em uso não pode ser apagada. */
+    fonteId: integer("fonte_id").references(() => fontes.id, { onDelete: "restrict" }),
+    /** Endereço ou código do item na fonte, ex.: "https://www.wikidata.org/wiki/Q1234". */
+    referencia: text("referencia"),
     exemplo: boolean("exemplo").notNull().default(false),
     ...datas(),
   },
   (t) => [
     uniqueIndex("ingredientes_nome_normalizado_unico").on(t.nomeNormalizado),
+    index("ingredientes_fonte").on(t.fonteId),
     check("ingredientes_nome_preenchido", sql`length(trim(${t.nome})) > 0`),
   ],
 );

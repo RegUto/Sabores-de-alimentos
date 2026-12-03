@@ -6,6 +6,7 @@ import {
   listarFontesAdmin,
   listarIngredientesAdmin,
 } from "@/dados/consultas/admin";
+import { listarCreditos } from "@/dados/consultas/creditos";
 import { criarExemplo } from "@/dados/exemplo";
 import { bancoDeTeste } from "../ajuda/banco-de-teste";
 
@@ -34,5 +35,10 @@ describe("leituras do admin", () => {
   it("mostra os totais e a lista de combinações", async () => {
     expect(await contagens(banco)).toEqual({ ingredientes: 9, combinacoes: 12, fontes: 1 });
     expect(await listarCombinacoesAdmin(banco)).toHaveLength(12);
+  });
+
+  it("a página de créditos conta o que veio de cada fonte", async () => {
+    const [seed] = await listarCreditos(banco);
+    expect(seed).toMatchObject({ nome: "seed de teste", combinacoes: 12, ingredientes: 0 });
   });
 });

@@ -5,7 +5,11 @@ import { estiloLink } from "@/componentes/admin/campos";
 import { CascaAdmin } from "@/componentes/admin/CascaAdmin";
 import { BotaoApagar, FormIngrediente } from "@/componentes/admin/Formularios";
 import { banco } from "@/dados/conexao";
-import { listarIngredientesAdmin, obterIngredienteAdmin } from "@/dados/consultas/admin";
+import {
+  listarIngredientesAdmin,
+  obterIngredienteAdmin,
+  opcoesDeCombinacao,
+} from "@/dados/consultas/admin";
 import { t } from "@/i18n";
 
 async function Conteudo({ params }: PageProps<"/admin/ingredientes/[id]">) {
@@ -21,7 +25,10 @@ async function Conteudo({ params }: PageProps<"/admin/ingredientes/[id]">) {
           {t("admin.verSite")} →
         </Link>
       </p>
-      <FormIngrediente ingrediente={ingrediente} />
+      <FormIngrediente
+        ingrediente={ingrediente}
+        fontes={(await opcoesDeCombinacao(banco())).fontes}
+      />
       <BotaoApagar
         qual="ingrediente"
         id={ingrediente.id}

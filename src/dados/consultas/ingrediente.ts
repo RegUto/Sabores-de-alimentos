@@ -21,7 +21,16 @@ export async function buscarIngrediente(banco: Banco, slug: string) {
     .where(eq(sinonimos.ingredienteId, ingrediente.id))
     .orderBy(asc(sinonimos.nome));
 
-  return { ...ingrediente, sinonimos: listaSinonimos };
+  // De onde vieram os dados do cadastro (se informado).
+  const [fonte] = ingrediente.fonteId
+    ? await banco
+        .select({ nome: fontes.nome, url: fontes.url, licenca: fontes.licenca })
+        .from(fontes)
+        .where(eq(fontes.id, ingrediente.fonteId))
+        .limit(1)
+    : [];
+
+  return { ...ingrediente, sinonimos: listaSinonimos, fonte: fonte ?? null };
 }
 
 /** Todas as combinações do ingrediente, cada uma com o "outro" ingrediente do par. */

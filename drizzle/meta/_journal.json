@@ -8,6 +8,13 @@
       "when": 1796148511589,
       "tag": "0000_inicial",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796316470423,
+      "tag": "0001_fonte_e_referencia_do_ingrediente",
+      "breakpoints": true
     }
   ]
 }

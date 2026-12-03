@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import Link from "next/link";
 import { connection } from "next/server";
 import { CaixaDeBusca } from "@/componentes/CaixaDeBusca";
 import { COR_DO_TIPO } from "@/componentes/cores";
@@ -94,6 +95,15 @@ export default function Inicio() {
           ))}
         </ul>
       </section>
+
+      <footer className="mt-12 border-t border-linha pt-4 text-sm">
+        <Link
+          href="/creditos"
+          className="text-texto-fraco underline underline-offset-4 hover:text-destaque"
+        >
+          {t("inicio.creditos")}
+        </Link>
+      </footer>
     </main>
   );
 }

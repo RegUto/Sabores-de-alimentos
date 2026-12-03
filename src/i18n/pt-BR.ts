@@ -15,6 +15,16 @@ export const ptBR = {
   "inicio.titulo": "Com o que combina?",
   "inicio.subtitulo": "Digite um ingrediente para ver as combinações e o motivo de cada uma.",
   "inicio.tipos": "Três jeitos de combinar",
+  "inicio.creditos": "Créditos e licenças dos dados",
+
+  "creditos.titulo": "Créditos e licenças",
+  "creditos.explica":
+    "Todo dado deste app tem fonte registrada. Aqui estão as fontes usadas, com a licença de cada uma e quantos ingredientes e combinações vieram dela. Cada ingrediente e cada combinação também mostra a sua fonte na própria página.",
+  "creditos.vazio": "Ainda não há dados com fonte cadastrada.",
+  "creditos.tipo": "Tipo",
+  "creditos.acessadoEm": "Consultada em",
+  "creditos.usadoEm": "Usada em",
+  "creditos.contagem": "ingredientes: {i} · combinações: {c}",
 
   "busca.rotulo": "Ingrediente",
   "busca.dica": "Ex.: maracujá, aipim, manjericão",
@@ -154,6 +164,15 @@ export const ptBR = {
   "campo.fonte": "Fonte",
   "campo.fonte.semFontes": "Cadastre uma fonte antes de cadastrar combinações.",
   "campo.escolha": "— escolha —",
+  "campo.fonteIngrediente": "Fonte do cadastro",
+  "campo.fonteIngrediente.dica":
+    "Opcional. De onde vieram os dados deste ingrediente (nome, sinônimos, descrição).",
+  "campo.semFonte": "— sem fonte —",
+  "campo.referencia": "Referência na fonte",
+  "campo.referencia.dica":
+    "Opcional. Endereço ou código do item na fonte, ex.: https://www.wikidata.org/wiki/Q1234",
+  "ingrediente.fonte": "Dados do cadastro",
+  "ingrediente.verReferencia": "ver na fonte",
 
   "importar.tipo": "O que você vai importar?",
   "importar.tipo.fontes": "Fontes",

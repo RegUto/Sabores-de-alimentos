@@ -69,6 +69,27 @@ async function Conteudo({ params, searchParams }: Props) {
               <dd>{ingrediente.origem}</dd>
             </>
           )}
+          {ingrediente.fonte && (
+            <>
+              <dt className="font-medium text-texto-fraco">{t("ingrediente.fonte")}:</dt>
+              <dd className="text-texto-fraco">
+                {ingrediente.fonte.nome} ({ingrediente.fonte.licenca})
+                {ingrediente.referencia?.startsWith("http") && (
+                  <>
+                    {" · "}
+                    <a
+                      href={ingrediente.referencia}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="underline underline-offset-4 hover:text-destaque"
+                    >
+                      {t("ingrediente.verReferencia")}
+                    </a>
+                  </>
+                )}
+              </dd>
+            </>
+          )}
         </dl>
       </header>
 

@@ -1,0 +1,282 @@
+# Lista de ingredientes para buscar no Wikidata.
+#
+# Cada linha: nome comum em português | categoria do app
+# A LISTA (quais ingredientes entram e em que categoria) é uma escolha editorial.
+# Os DADOS de cada um (nome oficial, nomes regionais, inglês, descrição, nome científico)
+# vêm do Wikidata (CC0) pelo comando: npm.cmd run fontes:wikidata
+#
+# Para forçar um item específico do Wikidata (quando a busca erra), acrescente o código:
+#   coco | fruta | Q13187
+# Linhas começando com # são ignoradas.
+
+# ── Frutas ──
+maracujá | fruta
+manga | fruta
+banana | fruta
+abacaxi | fruta
+goiaba | fruta
+caju | fruta
+acerola | fruta
+açaí | fruta
+cupuaçu | fruta
+bacuri | fruta
+graviola | fruta
+pitanga | fruta
+jabuticaba | fruta
+cajá | fruta
+umbu | fruta
+seriguela | fruta
+mangaba | fruta
+buriti | fruta
+pequi | fruta
+cagaita | fruta
+araçá | fruta | Q16493212
+cambuci | fruta
+uvaia | fruta
+jenipapo | fruta
+carambola | fruta
+mamão | fruta
+melancia | fruta
+melão | fruta
+laranja | fruta
+limão | fruta
+lima | fruta
+tangerina | fruta
+maçã | fruta
+pera | fruta
+uva | fruta
+morango | fruta
+framboesa | fruta
+amora | fruta
+mirtilo | fruta
+cereja | fruta
+ameixa | fruta
+pêssego | fruta | Q13202263
+damasco | fruta
+figo | fruta
+romã | fruta
+kiwi | fruta | Q13194
+coco | fruta
+abacate | fruta
+tamarindo | fruta
+fruta-do-conde | fruta
+lichia | fruta | Q105428070
+pitaia | fruta
+nêspera | fruta
+marmelo | fruta
+caqui | fruta
+groselha | fruta
+oxicoco | fruta
+toranja | fruta
+guaraná | fruta
+azeitona | fruta
+camu-camu | fruta
+tucumã | fruta
+murici | fruta | Q2046782
+ingá | fruta
+
+# ── Vegetais ──
+tomate | vegetal
+cebola | vegetal
+alho | vegetal
+alho-poró | vegetal
+pimentão | vegetal
+berinjela | vegetal
+abobrinha | vegetal
+abóbora | vegetal
+chuchu | vegetal | Q319611
+quiabo | vegetal
+maxixe | vegetal
+jiló | vegetal
+pepino | vegetal
+rabanete | vegetal
+nabo | vegetal
+couve | vegetal
+couve-flor | vegetal
+brócolis | vegetal
+repolho | vegetal
+alface | vegetal
+rúcula | vegetal
+agrião | vegetal
+espinafre | vegetal
+acelga | vegetal
+chicória | vegetal
+aspargo | vegetal
+alcachofra | vegetal
+ervilha | vegetal
+vagem | vegetal
+palmito | vegetal | Q743144
+aipo | vegetal
+funcho | vegetal
+taioba | vegetal
+ora-pro-nóbis | vegetal
+bertalha | vegetal | Q1130368
+champignon | vegetal
+shiitake | vegetal
+shimeji | vegetal | Q186451
+trufa | vegetal
+cogumelo porcini | vegetal | Q19740
+
+# ── Raízes e tubérculos ──
+mandioca | raiz
+batata | raiz
+batata-doce | raiz
+inhame | raiz
+cará | raiz
+mandioquinha | raiz | Q625399
+cenoura | raiz
+beterraba | raiz | Q165437
+yacon | raiz
+raiz-forte | raiz
+wasabi | raiz
+
+# ── Ervas ──
+manjericão | erva
+salsa | erva
+coentro | erva
+hortelã | erva
+alecrim | erva
+tomilho | erva
+orégano | erva | Q92581152
+sálvia | erva
+louro | erva | Q26006
+estragão | erva
+endro | erva
+cebolinha | erva
+manjerona | erva
+cerefólio | erva
+capim-limão | erva
+chicória-do-pará | erva | Q1146782
+alfavaca | erva
+poejo | erva
+erva-cidreira | erva
+melissa | erva
+lavanda | erva
+camomila | erva | Q28437
+jambu | erva
+erva-mate | erva
+
+# ── Especiarias ──
+pimenta-do-reino | especiaria
+pimenta-de-cheiro | especiaria | Q311071
+pimenta-dedo-de-moça | especiaria | Q20179070
+pimenta-malagueta | especiaria
+pimenta-biquinho | especiaria
+pimenta-rosa | especiaria | Q899313
+pimenta-da-jamaica | especiaria
+canela | especiaria
+cravo-da-índia | especiaria
+noz-moscada | especiaria
+cardamomo | especiaria
+cominho | especiaria
+açafrão | especiaria
+cúrcuma | especiaria
+páprica | especiaria
+anis-estrelado | especiaria
+mostarda | especiaria
+urucum | especiaria
+baunilha | especiaria
+zimbro | especiaria
+sumagre | especiaria
+feno-grego | especiaria
+cumaru | especiaria
+priprioca | especiaria | Q5200200
+puxuri | especiaria | Q15611404
+gengibre | especiaria
+
+# ── Laticínios ──
+leite | laticinio | Q10988133
+manteiga | laticinio | Q34172
+creme de leite | laticinio | Q13228
+iogurte | laticinio | Q13317
+queijo minas | laticinio | Q925437
+parmesão | laticinio | Q155922
+queijo coalho | laticinio
+requeijão | laticinio | Q3427558
+ricota | laticinio | Q216781
+mozarela | laticinio
+gorgonzola | laticinio | Q209044
+queijo de cabra | laticinio | Q198815
+mascarpone | laticinio
+
+# ── Proteínas ──
+frango | proteina
+carne bovina | proteina
+carne de porco | proteina
+cordeiro | proteina | Q643419
+pato | proteina | Q542042
+ovo | proteina | Q15260613
+bacalhau | proteina
+salmão | proteina | Q7405484
+atum | proteina
+sardinha | proteina
+tilápia | proteina
+pirarucu | proteina
+tambaqui | proteina
+camarão | proteina
+lagosta | proteina
+caranguejo | proteina
+siri | proteina
+lula | proteina
+polvo | proteina
+mexilhão | proteina
+ostra | proteina
+vieira | proteina
+bacon | proteina
+tofu | proteina
+
+# ── Cereais, grãos e leguminosas ──
+arroz | cereal
+trigo | cereal
+milho | cereal
+aveia | cereal | Q12104
+cevada | cereal
+centeio | cereal
+quinoa | cereal
+trigo-sarraceno | cereal
+amaranto | cereal
+feijão | cereal
+lentilha | cereal
+grão-de-bico | cereal
+soja | cereal
+
+# ── Oleaginosas e sementes ──
+castanha-do-pará | oleaginosa | Q12371971
+castanha-de-caju | oleaginosa
+amendoim | oleaginosa
+amêndoa | oleaginosa
+noz | oleaginosa
+avelã | oleaginosa
+pistache | oleaginosa
+macadâmia | oleaginosa
+pinhão | oleaginosa
+baru | oleaginosa
+gergelim | oleaginosa
+linhaça | oleaginosa
+chia | oleaginosa
+
+# ── Doces e açúcares ──
+mel | doce
+açúcar | doce
+rapadura | doce | Q10357458
+melado | doce
+chocolate | doce
+cacau | doce
+
+# ── Bebidas ──
+café | bebida
+chá | bebida
+cachaça | bebida
+vinho | bebida
+cerveja | bebida
+
+# ── Condimentos ──
+sal | condimento | Q11254
+vinagre | condimento | Q41354
+azeite de oliva | condimento | Q93165
+azeite de dendê | condimento
+molho de soja | condimento | Q229385
+tucupi | condimento | Q491222
+missô | condimento | Q235169
+alcaparra | condimento
+leite de coco | condimento

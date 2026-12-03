@@ -75,6 +75,15 @@ export const esquemaIngrediente = z.object({
     .string()
     .optional()
     .transform((v) => lerSinonimos(v ?? "")),
+  /** Fonte do cadastro (opcional): id da fonte; vazio = sem fonte. */
+  fonteId: z
+    .union([z.literal(""), z.coerce.number().int().positive()])
+    .optional()
+    .transform((v) => (typeof v === "number" ? v : null)),
+  referencia: opcional.refine(
+    (v) => v === null || v.length <= 500,
+    "Referência longa demais (máximo 500 caracteres).",
+  ),
 });
 export type DadosIngrediente = z.output<typeof esquemaIngrediente>;
 

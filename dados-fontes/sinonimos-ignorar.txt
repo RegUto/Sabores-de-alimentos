@@ -1,0 +1,17 @@
+# Apelidos do Wikidata que NÃO devem virar sinônimo no app (um por linha).
+# São nomes de outras coisas, de cultivares obscuros ou erros no Wikidata.
+# Escolha editorial: acrescente aqui o que aparecer errado e rode de novo npm.cmd run fontes:wikidata
+E Oziel
+Kunkundukunku
+Abdelawi
+Abdelavi
+Banda pimenta de cheiro
+oleicultura
+Green Beans
+Repolga
+Rabo-de-cavalo
+Pinhole
+Snubar
+yam
+barley
+Capitata

@@ -127,6 +127,27 @@ Onde há uma lista de valores, pode escrever o código ou o nome que aparece na 
 - **Para começar do zero no seu computador**, pare o app, apague a pasta `dados-locais/` e
   rode `npm run db:migrar` de novo.
 
+## Base de ingredientes do Wikidata (CC0)
+
+A base inicial de ingredientes vem do **Wikidata**, cujos dados são de domínio público (CC0):
+podem ser usados para qualquer fim, inclusive comercial, sem pedir permissão.
+
+1. A lista de **quais** ingredientes entram fica em `dados-fontes/lista-ingredientes.txt`
+   (uma linha por ingrediente: `nome | categoria`). Edite à vontade.
+2. Gere as planilhas (leva uns 10 minutos, porque o Wikidata pede calma nos pedidos):
+
+   ```powershell
+   npm.cmd run fontes:wikidata
+   ```
+
+3. Confira `dados-fontes/saida/revisar.csv`: são os nomes que o script não teve certeza de
+   achar o item certo. Para corrigir, acrescente o código do item no fim da linha da lista
+   (ex.: `coco | fruta | Q13187`) e rode de novo.
+4. No admin, em **Importar CSV**: primeiro `fontes.csv`, depois `ingredientes-wikidata.csv`.
+
+Cada ingrediente importado guarda a fonte (Wikidata) e o link do item original, que aparece
+na página do ingrediente. A página **Créditos e licenças** (`/creditos`) lista todas as fontes.
+
 ## Dados de exemplo (fictícios)
 
 Para testar o app sem dados reais:
