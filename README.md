@@ -11,6 +11,11 @@ a explicação, o quanto foi verificada e de qual fonte veio, com a licença.
 
 Você precisa do **Node.js 24 ou mais novo** (o projeto usa o 26 LTS) e do **Git**.
 
+> **No Windows, use `npm.cmd` e `npx.cmd`** no lugar de `npm` e `npx` em todos os comandos
+> deste guia (ex.: `npm.cmd run dev`). O PowerShell costuma bloquear a versão `npm` sozinha
+> ("a execução de scripts foi desabilitada"); a versão `.cmd` faz o mesmo sem mudar nenhuma
+> configuração de segurança.
+
 1. Abra o PowerShell na pasta do projeto (`C:\projetos\sabores`).
 2. Instale as dependências (só na primeira vez, ou quando o `package.json` mudar):
 
@@ -194,6 +199,25 @@ Repita o passo 2 sempre que uma atualização trouxer arquivos novos na pasta `d
 
 ### 3. Publicar na Vercel
 
+**Como está hoje:** projeto `sabores-de-alimentos` na Vercel, publicado pelo computador
+(sem login pelo GitHub), em https://sabores-de-alimentos.vercel.app. Os passos foram:
+
+1. Criar conta em vercel.com com **Sign Up > Continue with Email**.
+2. `npx.cmd vercel login` e depois `npx.cmd vercel link` (dentro da pasta do projeto).
+3. `npm.cmd run vercel:variaveis` mostra as 4 variáveis; cole-as em **Settings > Environment
+   Variables** do projeto (no primeiro campo "Key"), ambientes Preview e Production, e limpe
+   a tela com `cls`.
+4. Publicar:
+
+   ```powershell
+   npx.cmd vercel deploy --prod
+   ```
+
+**Para publicar uma atualização**, rode esse mesmo comando de novo. A lista `.vercelignore`
+garante que `.env`, `.env.producao` e o banco local nunca são enviados.
+
+**Caminho alternativo, pelo GitHub** (publica sozinho a cada `git push`):
+
 1. Suba o projeto para um repositório **privado** no GitHub.
 2. Crie uma conta em vercel.com, clique em **Add New > Project** e escolha o repositório.
 3. Em **Environment Variables**, cadastre:
@@ -216,7 +240,10 @@ funcionar pela metade.
 - O banco do Supabase começa **vazio**. Cadastre seus dados pelo admin (`/admin`) ou pela importação de CSV.
 - Para testar com os dados de exemplo no Supabase: `npm run exemplo:criar -- --producao`,
   e depois `npm run exemplo:apagar -- --producao`.
-- Cada `git push` na branch principal publica uma versão nova automaticamente.
+- Publicando pelo computador: `npx.cmd vercel deploy --prod` a cada atualização. Pelo
+  GitHub: cada `git push` na branch principal publica sozinho.
+- **Trocou a senha do banco no Supabase?** Rode `npm.cmd run db:senha-producao`, depois
+  `npm.cmd run vercel:variaveis`, atualize `DATABASE_URL` na Vercel e publique de novo.
 - **Atualizou o app e ele não mudou no celular?** Feche e abra o app: o ajudante offline
   busca a versão nova a cada abertura.
 
