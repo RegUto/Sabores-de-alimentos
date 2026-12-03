@@ -1,0 +1,12 @@
+# Arquivos que NUNCA vão para a Vercel ao publicar pelo computador (npx vercel).
+# Segredos: as configurações de verdade ficam nas variáveis do projeto na Vercel.
+.env
+.env.*
+!.env.example
+# Banco local e resultados de testes
+dados-locais
+test-results
+playwright-report
+# Gerados de novo pela própria Vercel
+.next
+node_modules
