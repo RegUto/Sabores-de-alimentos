@@ -62,3 +62,22 @@ test("filtra por categoria e por tipo", async ({ page }) => {
   await page.getByRole("button", { name: "Aplicar filtros" }).click();
   await expect(page.getByText("Nenhuma combinação com esses filtros.")).toBeVisible();
 });
+
+test("mapa: tocar num ingrediente mostra o porquê dele, e o teclado também funciona", async ({
+  page,
+}) => {
+  await page.goto("/ingrediente/maracuja-exemplo");
+  const mapa = page.getByRole("region", { name: /Mapa de combinações/ });
+  await expect(mapa.getByRole("button")).toHaveCount(5);
+
+  await mapa.getByRole("button", { name: /^Cacau/ }).click();
+  await expect(mapa.getByRole("button", { name: /^Cacau/ })).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
+  await expect(mapa.getByRole("listitem").filter({ hasText: "Cacau (exemplo)" })).toBeVisible();
+
+  await mapa.getByRole("button", { name: /^Coco/ }).focus();
+  await page.keyboard.press("Enter");
+  await expect(mapa.getByRole("listitem").filter({ hasText: "Coco (exemplo)" })).toBeVisible();
+});

@@ -12,9 +12,9 @@ import { Aviso, estiloBotao, estiloCampo, estiloLink } from "./campos";
 const inicial: EstadoDaImportacao = {};
 
 const COR_DA_ACAO = {
-  novo: "text-green-900 dark:text-green-200",
-  atualiza: "text-sky-900 dark:text-sky-200",
-  erro: "text-red-800 dark:text-red-300 font-semibold",
+  novo: "text-ok",
+  atualiza: "text-info",
+  erro: "text-erro font-semibold",
 };
 
 export function FormImportar() {
@@ -30,7 +30,7 @@ export function FormImportar() {
           <p className="mb-2">{t("importar.ignoradas", { n: e.resultado.ignoradas })}</p>
         )}
         {e.resultado.falhas.length > 0 && (
-          <ul className="mb-4 list-disc pl-6 text-red-800 dark:text-red-300">
+          <ul className="mb-4 list-disc pl-6 text-erro">
             {e.resultado.falhas.map((f) => (
               <li key={f.numero}>{t("importar.falha", { n: f.numero, erro: f.erro })}</li>
             ))}
@@ -128,7 +128,7 @@ export function FormImportar() {
               <div className="overflow-x-auto">
                 <table className="w-full border-collapse text-left text-base">
                   <thead>
-                    <tr className="border-b-2 border-stone-400">
+                    <tr className="border-b-2 border-linha-forte">
                       <th scope="col" className="py-2 pr-3">
                         {t("importar.linha")}
                       </th>
@@ -142,10 +142,7 @@ export function FormImportar() {
                   </thead>
                   <tbody>
                     {e.previa.linhas.map((l) => (
-                      <tr
-                        key={l.numero}
-                        className="border-b border-stone-300 align-top dark:border-stone-600"
-                      >
+                      <tr key={l.numero} className="border-b border-linha align-top">
                         <td className="py-2 pr-3">{l.numero}</td>
                         <td className="py-2 pr-3">{l.descricao}</td>
                         <td className={`py-2 ${COR_DA_ACAO[l.acao]}`}>

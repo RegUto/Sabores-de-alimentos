@@ -14,6 +14,7 @@ export const ptBR = {
 
   "inicio.titulo": "Com o que combina?",
   "inicio.subtitulo": "Digite um ingrediente para ver as combinações e o motivo de cada uma.",
+  "inicio.tipos": "Três jeitos de combinar",
 
   "busca.rotulo": "Ingrediente",
   "busca.dica": "Ex.: maracujá, aipim, manjericão",
@@ -58,6 +59,11 @@ export const ptBR = {
   "filtros.soValidados": "Só validados em cozinha",
   "filtros.aplicar": "Aplicar filtros",
   "filtros.limpar": "Limpar filtros",
+
+  "mapa.rotulo": "Mapa de combinações de {nome}",
+  "mapa.no": "{nome}: {tipo}, intensidade {n} de 3, {status}",
+  "mapa.ocultas": "Mais combinações (total: {n}) na lista abaixo.",
+  "mapa.dica": "Toque num ingrediente do mapa para ver por que combina.",
 
   "selo.exemplo": "Exemplo",
 

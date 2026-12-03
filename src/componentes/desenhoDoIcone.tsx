@@ -1,5 +1,5 @@
 /**
- * O desenho do ícone do app: quadrado cor de caramelo com a inicial do nome.
+ * O desenho do ícone do app: quadrado cor de cacau com a inicial do nome em amarelo maracujá.
  * Usado pelo ícone da aba do navegador e pelos ícones da tela inicial do celular.
  */
 import { t } from "@/i18n";
@@ -13,8 +13,8 @@ export function DesenhoDoIcone({ tamanho }: { tamanho: number }) {
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
-        background: "#92400e",
-        color: "#fffdf8",
+        background: "#221812",
+        color: "#f6c85f",
         fontSize: tamanho * 0.6,
         fontWeight: 700,
         fontFamily: "sans-serif",

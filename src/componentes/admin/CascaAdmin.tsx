@@ -18,7 +18,7 @@ export function CascaAdmin({ titulo, children }: { titulo: string; children: Rea
     <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-6">
       <nav
         aria-label={t("admin.titulo")}
-        className="flex flex-wrap items-center gap-x-5 gap-y-2 border-b border-stone-300 pb-3 dark:border-stone-600"
+        className="flex flex-wrap items-center gap-x-5 gap-y-2 border-b border-linha pb-3"
       >
         {MENU.map(([href, chave]) => (
           <Link key={href} href={href} className="underline-offset-4 hover:underline">

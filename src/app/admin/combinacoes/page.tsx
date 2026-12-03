@@ -21,7 +21,7 @@ async function Conteudo({ searchParams }: PageProps<"/admin/combinacoes">) {
       {lista.length === 0 ? (
         <p className="mt-6">{t("admin.nenhum")}</p>
       ) : (
-        <ul className="mt-6 divide-y divide-stone-300 dark:divide-stone-600">
+        <ul className="mt-6 divide-y divide-linha">
           {lista.map((c) => (
             <li key={c.id} className="py-3">
               <Link
@@ -35,7 +35,7 @@ async function Conteudo({ searchParams }: PageProps<"/admin/combinacoes">) {
                 <Intensidade valor={c.intensidade} />
                 <SeloStatus status={c.status} />
                 {c.exemplo && <SeloExemplo />}
-                <span className="text-stone-700 dark:text-stone-300">
+                <span className="text-texto-suave">
                   {t("campo.fonte")}: {c.fonte}
                 </span>
               </div>

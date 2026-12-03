@@ -19,7 +19,7 @@ async function Conteudo({ searchParams }: PageProps<"/admin/ingredientes">) {
       {lista.length === 0 ? (
         <p className="mt-6">{t("admin.nenhum")}</p>
       ) : (
-        <ul className="mt-6 divide-y divide-stone-300 dark:divide-stone-600">
+        <ul className="mt-6 divide-y divide-linha">
           {lista.map((i) => (
             <li key={i.id} className="flex flex-wrap items-baseline gap-x-3 py-3">
               <Link
@@ -29,7 +29,7 @@ async function Conteudo({ searchParams }: PageProps<"/admin/ingredientes">) {
                 {i.nome}
               </Link>
               {i.exemplo && <SeloExemplo />}
-              <span className="text-stone-700 dark:text-stone-300">
+              <span className="text-texto-suave">
                 {nomeCategoria(i.categoria)} · {t("admin.usos", { n: i.combinacoes })}
               </span>
             </li>

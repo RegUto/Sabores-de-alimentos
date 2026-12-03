@@ -4,7 +4,7 @@ import { TIPOS, temFiltro, type Filtros } from "@/dominio/combinacoes";
 import { nomeCategoria, t } from "@/i18n";
 
 const campo =
-  "w-full rounded-md border-2 border-stone-400 bg-white px-3 py-2 text-stone-900 dark:border-stone-500 dark:bg-stone-800 dark:text-stone-100";
+  "w-full rounded-md border-2 border-linha-forte bg-fundo px-3 py-2 text-texto focus:border-destaque";
 
 /**
  * Filtros da página do ingrediente. É um formulário comum: os filtros vão para o
@@ -15,7 +15,7 @@ export function FormFiltros({ filtros, slug }: { filtros: Filtros; slug: string 
     <form
       method="get"
       action={`/ingrediente/${slug}`}
-      className="mt-6 rounded-lg bg-stone-100 p-4 dark:bg-stone-800/60"
+      className="mt-6 rounded-xl border border-linha bg-superficie p-4"
     >
       <fieldset>
         <legend className="mb-2 text-lg font-semibold">{t("filtros.titulo")}</legend>
@@ -49,7 +49,7 @@ export function FormFiltros({ filtros, slug }: { filtros: Filtros; slug: string 
             name="validados"
             value="1"
             defaultChecked={filtros.soValidados}
-            className="size-5 accent-amber-700"
+            className="size-5 accent-destaque"
           />
           {t("filtros.soValidados")}
         </label>
@@ -57,7 +57,7 @@ export function FormFiltros({ filtros, slug }: { filtros: Filtros; slug: string 
       <div className="mt-4 flex flex-wrap items-center gap-4">
         <button
           type="submit"
-          className="rounded-md bg-amber-800 px-4 py-2 font-medium text-white hover:bg-amber-900"
+          className="rounded-md bg-destaque px-4 py-2 font-semibold text-fundo hover:bg-destaque-forte"
         >
           {t("filtros.aplicar")}
         </button>

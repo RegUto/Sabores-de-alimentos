@@ -1,44 +1,103 @@
 @import "tailwindcss";
 
 /*
- * Cores do app. Contraste conferido para leitura confortável
- * (texto escuro sobre fundo claro e o contrário no modo escuro).
+ * IDENTIDADE VISUAL DO SABORES: "laboratório de sabor".
+ * Fundo de cacau torrado, amarelo de maracujá e uma cor para cada tipo de combinação.
+ *
+ * Todas as cores do app moram AQUI. Para mudar a paleta, mude só os valores abaixo.
+ * Nas páginas elas são usadas pelo nome, ex.: bg-fundo, text-texto-suave, border-linha,
+ * text-destaque, text-quimica.
+ *
+ * Contraste conferido (WCAG AA, 4,5:1 ou mais) de todos os textos sobre "fundo" e "superficie".
  */
-:root {
-  --background: #fffdf8;
-  --foreground: #1c1917;
-}
+@theme {
+  /* Fundos */
+  --color-fundo: #221812; /* cacau torrado: fundo da página */
+  --color-superficie: #2b1f18; /* cartões e caixas */
+  --color-superficie-forte: #3b2b21; /* item escolhido / passando o mouse */
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-}
+  /* Linhas */
+  --color-linha: #4a3729; /* bordas e divisórias */
+  --color-linha-forte: #7a6352; /* bordas de campos de formulário */
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #1c1917;
-    --foreground: #f5f5f4;
-  }
+  /* Textos */
+  --color-texto: #f3e8da; /* texto principal */
+  --color-texto-suave: #c9b6a2; /* texto de apoio */
+  --color-texto-fraco: #a8917b; /* detalhes e legendas */
+
+  /* Destaque (maracujá) */
+  --color-destaque: #f6c85f;
+  --color-destaque-forte: #ffd97a;
+
+  /* Tipos de combinação (o mapa e os títulos usam estas) */
+  --color-quimica: #86cfae; /* verde-menta: compostos aromáticos */
+  --color-contraste: #e98a6b; /* coral: opostos que se equilibram */
+  --color-tradicao: #f6c85f; /* amarelo: clássico consagrado */
+
+  /* Avisos */
+  --color-ok: #86cfae;
+  --color-erro: #f2a08e;
+  --color-info: #9cc7e8;
+
+  /* Fontes (carregadas em src/app/layout.tsx) */
+  --font-titulo: var(--fonte-unbounded), system-ui, sans-serif;
+  --font-texto: var(--fonte-work-sans), system-ui, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
 }
 
 html {
   /* Letra base de 18px: legível no celular, na bancada da cozinha. */
   font-size: 112.5%;
+  /* Caixas de escolha, barras de rolagem etc. do navegador também no tema escuro. */
+  color-scheme: dark;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family:
-    system-ui,
-    -apple-system,
-    "Segoe UI",
-    Roboto,
-    sans-serif;
+  background: var(--color-fundo);
+  color: var(--color-texto);
+  font-family: var(--font-texto);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-titulo);
+  /* A Unbounded é larga: nomes compridos quebram em vez de vazar da tela. */
+  overflow-wrap: anywhere;
+  letter-spacing: -0.01em;
 }
 
 /* Contorno bem visível em quem recebe o foco do teclado. */
 :focus-visible {
-  outline: 3px solid #b45309;
+  outline: 3px solid var(--color-destaque);
   outline-offset: 2px;
+}
+
+/* Mapa de combinações: as linhas crescem a partir do centro e os pontos aparecem em seguida. */
+.mapa-linha {
+  transform-box: view-box;
+  animation: mapa-cresce 0.8s ease-out both;
+}
+@keyframes mapa-cresce {
+  from {
+    transform: scale(0);
+  }
+}
+.mapa-no {
+  animation: mapa-aparece 0.4s ease-out both;
+}
+@keyframes mapa-aparece {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Quem pediu ao sistema "reduzir movimento" não vê animações. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }

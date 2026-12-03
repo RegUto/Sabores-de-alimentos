@@ -79,7 +79,7 @@ export function CaixaDeBusca({ indice }: { indice: EntradaDoIndice[] }) {
         onFocus={() => setAberta(true)}
         onBlur={() => setAberta(false)}
         onKeyDown={aoApertarTecla}
-        className="w-full rounded-lg border-2 border-stone-400 bg-white px-4 py-3 text-xl text-stone-900 placeholder:text-stone-500 focus:border-amber-700 dark:border-stone-500 dark:bg-stone-800 dark:text-stone-100 dark:placeholder:text-stone-400"
+        className="w-full rounded-xl border-2 border-linha-forte bg-superficie px-4 py-3 text-xl text-texto placeholder:text-texto-fraco focus:border-destaque"
       />
 
       {/* Aviso falado para leitores de tela quando a lista muda. */}
@@ -94,7 +94,7 @@ export function CaixaDeBusca({ indice }: { indice: EntradaDoIndice[] }) {
         role="listbox"
         aria-label={t("busca.rotulo")}
         hidden={!mostrarLista}
-        className="absolute z-10 mt-1 max-h-[60vh] w-full overflow-y-auto rounded-lg border-2 border-stone-300 bg-white dark:border-stone-600 dark:bg-stone-800"
+        className="absolute z-10 mt-1 max-h-[60vh] w-full overflow-y-auto rounded-xl border-2 border-linha bg-superficie"
       >
         {resultados.map((r, i) => (
           <li
@@ -109,18 +109,16 @@ export function CaixaDeBusca({ indice }: { indice: EntradaDoIndice[] }) {
             }}
             onMouseEnter={() => setAtivo(i)}
             className={`flex cursor-pointer flex-wrap items-baseline gap-x-2 px-4 py-3 ${
-              i === ativo ? "bg-amber-100 dark:bg-stone-700" : ""
+              i === ativo ? "bg-superficie-forte" : ""
             }`}
           >
             <span className="text-lg font-medium">{r.nome}</span>
             {r.achadoPor && (
-              <span className="text-stone-600 dark:text-stone-300">
+              <span className="text-texto-suave">
                 ({t("busca.achadoPor", { nome: r.achadoPor })})
               </span>
             )}
-            <span className="text-base text-stone-600 dark:text-stone-300">
-              · {nomeCategoria(r.categoria)}
-            </span>
+            <span className="text-base text-texto-suave">· {nomeCategoria(r.categoria)}</span>
             {r.exemplo && <SeloExemplo />}
           </li>
         ))}

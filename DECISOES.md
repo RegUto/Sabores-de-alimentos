@@ -183,3 +183,33 @@ Para as consultas ao banco não atravessarem o continente a cada página, o app 
 roda em Portland (`pdx1`, definido em `vercel.json`), ao lado do banco. Quem acessa do
 Brasil espera a distância uma vez por página, e não uma vez por consulta.
 Se um dia o banco mudar para São Paulo, troque `pdx1` por `gru1`.
+
+## 2026-12-03 — Identidade visual: "laboratório de sabor"
+
+Escolhida entre três propostas (caderno do chef, feira, laboratório), com ajustes:
+
+- **Tema escuro único**, cor de cacau torrado (`#221812`), com destaque em amarelo maracujá.
+  Não há versão clara: a identidade é escura (o `color-scheme: dark` faz caixas de escolha e
+  barras de rolagem do navegador acompanharem).
+- **Cores com nome, num lugar só** (`src/app/globals.css`, bloco `@theme`): `fundo`,
+  `superficie`, `linha`, `texto`, `texto-suave`, `destaque`, e uma cor por tipo
+  (`quimica` verde-menta, `contraste` coral, `tradicao` amarelo). As páginas usam os nomes
+  (`bg-superficie`, `text-quimica`), nunca códigos de cor. Contraste conferido (AA).
+- **Fontes:** Unbounded nos títulos e Work Sans no texto (ambas SIL Open Font License,
+  uso comercial permitido). Carregadas com `next/font`: ficam dentro do app, sem chamada
+  ao Google na hora de abrir a página, e funcionam offline. Evitamos a fonte serifada da
+  primeira proposta por lembrar demais a identidade de outro produto.
+- **Mapa de combinações** em cada ingrediente (`src/dominio/mapa.ts` desenha, com testes;
+  `MapaDeCombinacoes.tsx` mostra): mais forte = mais perto do centro e linha mais grossa;
+  cor = tipo; traço = verificação (contínuo validado, tracejado referenciado, pontilhado
+  não verificado). Cada ponto é um botão (toque ou teclado) que mostra o cartão com o
+  "por quê". No máximo 12 no mapa; todas continuam na lista com filtros logo abaixo.
+- Animações curtas (linhas crescendo do centro), desligadas para quem pede ao sistema
+  "reduzir movimento".
+
+## 2026-12-03 — Testes de lógica um arquivo por vez
+
+Cada teste de banco cria um PostgreSQL inteiro na memória. Rodando vários arquivos ao
+mesmo tempo num computador com pouca memória livre (~200 MB), tudo ficava lento a ponto
+de estourar o tempo. Agora roda um arquivo por vez (`fileParallelism: false`): cerca de
+2,5 minutos, mas estável.

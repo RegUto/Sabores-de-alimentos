@@ -5,7 +5,7 @@
 import type { ReactNode } from "react";
 
 export const estiloCampo =
-  "w-full rounded-md border-2 border-stone-400 bg-white px-3 py-2 text-stone-900 aria-[invalid=true]:border-red-700 dark:border-stone-500 dark:bg-stone-800 dark:text-stone-100 dark:aria-[invalid=true]:border-red-400";
+  "w-full rounded-md border-2 border-linha-forte bg-superficie px-3 py-2 text-texto placeholder:text-texto-fraco focus:border-destaque aria-[invalid=true]:border-erro";
 
 type Base = {
   nome: string;
@@ -28,7 +28,7 @@ function Moldura({
       <label htmlFor={`campo-${nome}`} className="mb-1 block font-medium">
         {rotulo}
         {obrigatorio && (
-          <span aria-hidden className="text-red-700 dark:text-red-400">
+          <span aria-hidden className="text-erro">
             {" "}
             *
           </span>
@@ -36,12 +36,12 @@ function Moldura({
       </label>
       {children}
       {dica && (
-        <p id={`dica-${nome}`} className="mt-1 text-base text-stone-600 dark:text-stone-300">
+        <p id={`dica-${nome}`} className="mt-1 text-base text-texto-suave">
           {dica}
         </p>
       )}
       {erro && (
-        <p id={`erro-${nome}`} className="mt-1 font-medium text-red-800 dark:text-red-300">
+        <p id={`erro-${nome}`} className="mt-1 font-medium text-erro">
           {erro}
         </p>
       )}
@@ -115,9 +115,7 @@ export function CampoEscolha(
 
 export function Aviso({ tipo, children }: { tipo: "erro" | "ok"; children: ReactNode }) {
   const cores =
-    tipo === "erro"
-      ? "border-red-800 bg-red-50 text-red-900 dark:border-red-400 dark:bg-red-950 dark:text-red-100"
-      : "border-green-800 bg-green-50 text-green-900 dark:border-green-400 dark:bg-green-950 dark:text-green-100";
+    tipo === "erro" ? "border-erro bg-superficie text-texto" : "border-ok bg-superficie text-texto";
   return (
     <p
       role={tipo === "erro" ? "alert" : "status"}
@@ -129,7 +127,7 @@ export function Aviso({ tipo, children }: { tipo: "erro" | "ok"; children: React
 }
 
 export const estiloBotao =
-  "rounded-md bg-amber-800 px-4 py-2 font-medium text-white hover:bg-amber-900 disabled:opacity-60";
+  "rounded-md bg-destaque px-4 py-2 font-semibold text-fundo hover:bg-destaque-forte disabled:opacity-60";
 export const estiloBotaoPerigo =
-  "rounded-md border-2 border-red-800 px-4 py-2 font-medium text-red-800 hover:bg-red-50 dark:border-red-400 dark:text-red-300 dark:hover:bg-red-950";
+  "rounded-md border-2 border-erro px-4 py-2 font-medium text-erro hover:bg-superficie-forte";
 export const estiloLink = "underline underline-offset-4";

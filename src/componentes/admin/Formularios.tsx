@@ -86,7 +86,7 @@ export function FormEntrar() {
           type="password"
           required
           autoComplete="current-password"
-          className="w-full rounded-md border-2 border-stone-400 bg-white px-3 py-2 text-stone-900 dark:border-stone-500 dark:bg-stone-800 dark:text-stone-100"
+          className="w-full rounded-md border-2 border-linha-forte bg-superficie px-3 py-2 text-texto focus:border-destaque"
         />
       </div>
       <button type="submit" disabled={pendente} className={estiloBotao}>
@@ -373,7 +373,7 @@ export function BotaoApagar({
       onSubmit={(ev) => {
         if (!window.confirm(confirmacao)) ev.preventDefault();
       }}
-      className="mt-10 border-t border-stone-300 pt-6 dark:border-stone-600"
+      className="mt-10 border-t border-linha pt-6"
     >
       {e.mensagem && <Aviso tipo="erro">{e.mensagem}</Aviso>}
       <input type="hidden" name="id" value={id} />

@@ -1,14 +1,11 @@
 import type { Status } from "@/dominio/combinacoes";
 import { t } from "@/i18n";
 
-// Cores com bom contraste entre texto e fundo, no modo claro e no escuro.
+// Cores do selo: contorno e texto na cor do status, sobre o fundo escuro do app.
 const ESTILO: Record<Status, string> = {
-  VALIDADO_EM_COZINHA:
-    "border-green-800 bg-green-50 text-green-900 dark:border-green-400 dark:bg-green-950 dark:text-green-100",
-  REFERENCIADO:
-    "border-sky-800 bg-sky-50 text-sky-900 dark:border-sky-400 dark:bg-sky-950 dark:text-sky-100",
-  NAO_VERIFICADO:
-    "border-stone-500 bg-stone-100 text-stone-800 dark:border-stone-400 dark:bg-stone-800 dark:text-stone-100",
+  VALIDADO_EM_COZINHA: "border-ok text-ok",
+  REFERENCIADO: "border-info text-info",
+  NAO_VERIFICADO: "border-dashed border-texto-fraco text-texto-suave",
 };
 
 const SIMBOLO: Record<Status, string> = {

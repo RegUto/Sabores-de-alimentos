@@ -34,6 +34,7 @@ yarn-error.log*
 .env*
 
 # vercel
+# Ligação local com o projeto da Vercel (criada por npx vercel link)
 .vercel
 
 # typescript
@@ -49,3 +50,6 @@ next-env.d.ts
 # Playwright
 /test-results/
 /playwright-report/
+
+# Ligação local com o projeto da Vercel (criada por npx vercel link)
+.vercel

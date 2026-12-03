@@ -19,14 +19,14 @@ async function Conteudo({ searchParams }: PageProps<"/admin/fontes">) {
       {lista.length === 0 ? (
         <p className="mt-6">{t("admin.nenhum")}</p>
       ) : (
-        <ul className="mt-6 divide-y divide-stone-300 dark:divide-stone-600">
+        <ul className="mt-6 divide-y divide-linha">
           {lista.map((f) => (
             <li key={f.id} className="py-3">
               <Link href={`/admin/fontes/${f.id}`} className={`${estiloLink} text-lg font-medium`}>
                 {f.nome}
               </Link>{" "}
               {f.exemplo && <SeloExemplo />}
-              <p className="text-stone-700 dark:text-stone-300">
+              <p className="text-texto-suave">
                 {t(`tipoFonte.${f.tipo}`)} · {t("campo.licenca")}: {f.licenca} ·{" "}
                 {t("campo.usoComercial")} {t(`usoComercial.${f.usoComercial}`)} ·{" "}
                 {t("admin.usos", { n: f.usos })}
